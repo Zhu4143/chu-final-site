@@ -1,0 +1,53 @@
+/* Gesture help, hand skeleton and the liquid-glass cursor. Adapted from the 2026-11-08 handoff
+   (dist/gesture/interaction-v5.css) to this viewer's glass layout (glass.css, inspection.css):
+   the old ring fingertip and the camera preview frame are restyled here, not duplicated. */
+
+/* Help: a small button under the header and a guide panel; both follow the reader column. */
+.inspection-gesture-help{position:absolute;right:calc(30px + var(--reader-width));top:83px;z-index:4;pointer-events:auto;padding:6px 11px;border:1px solid #b6a49340;border-radius:18px;background:#241811c9;color:#e6cfb0;font:inherit;font-size:11px;cursor:pointer;transition:right .42s cubic-bezier(.2,.7,.2,1)}
+.inspection-gesture-help[aria-expanded="true"]{border-color:#d9b07280;color:#f2caa0}
+.model-inspector .inspection-gesture-status{right:calc(122px + var(--reader-width))}
+.inspection-gesture-guide{position:absolute;right:calc(30px + var(--reader-width));top:118px;z-index:9;width:min(330px,calc(100% - 40px));box-sizing:border-box;padding:18px 20px;border:1px solid #b6a49355;border-radius:14px;background:#1b130ff2;backdrop-filter:blur(16px);color:#ead7bf;pointer-events:auto;max-height:calc(100% - 240px);overflow:auto;box-shadow:0 16px 54px #0008}
+.inspection-gesture-guide[hidden]{display:none}
+.inspection-gesture-guide header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.inspection-gesture-guide h2{font-size:16px;margin:0;font-weight:500;letter-spacing:.06em}
+.inspection-gesture-guide button{background:transparent;color:inherit;border:1px solid #b6a49355;border-radius:50%;width:28px;height:28px;cursor:pointer}
+.inspection-gesture-guide dl{display:grid;grid-template-columns:auto 1fr;gap:12px 15px;margin:0;font-size:12px;line-height:1.6}
+.inspection-gesture-guide dt{color:#f2caa0}
+.inspection-gesture-guide dd{margin:0;color:#cbb9a3}
+.inspection-gesture-guide p{font-size:11px;line-height:1.7;color:#bba88f;margin:16px 0 0}
+.inspection-gesture-help:focus-visible,.inspection-gesture-guide button:focus-visible{outline:2px solid #f2caa0;outline-offset:3px}
+.model-inspector[data-switching="true"] .inspection-gesture-help{opacity:.45}
+
+/* Camera preview: larger, with the tracked hand skeleton drawn over the (mirrored) video. */
+.model-inspector .inspection-camera-preview{width:150px}
+.inspection-camera-preview .inspection-hand-landmarks{position:absolute;left:4px;top:4px;width:calc(100% - 8px);aspect-ratio:4/3;height:auto;transform:scaleX(-1);border-radius:14px;pointer-events:none}
+.inspection-camera-preview[data-tracked="true"]>span{color:#f4ca85}
+
+/* Liquid-glass cursor: the lens itself is refracted in the compositor (inspection-renderer.js);
+   this element only draws its rim, glint, pinch ring and label. */
+.magnetic-pointer[data-tracking="false"]{opacity:.4}
+.magnetic-pointer[data-tracking="true"]{opacity:1}
+.model-inspector .inspection-fingertip.liquid-glass-pointer{width:116px;height:116px;color:var(--capture-color,#eaf3ff);filter:none;isolation:isolate;--glass-radius:44px;--glass-stretch:1;--glass-angle:0rad}
+.liquid-glass-pointer .glass-drop{position:absolute;left:58px;top:58px;width:calc(var(--glass-radius)*2);height:calc(var(--glass-radius)*2);box-sizing:border-box;border-radius:50%;transform:translate(-50%,-50%) rotate(var(--glass-angle)) scale(var(--glass-stretch),var(--glass-squash,1));border:1px solid #edf6ff38;border-top-color:#fff9;border-left-color:#edf6ff66;background:linear-gradient(140deg,#fff1,transparent 45%,#dce9ff08 85%);box-shadow:inset 1px 1px 2px #fff2,inset -1px -2px 3px #bcd6ff1a,0 5px 10px #0002;overflow:hidden}
+.liquid-glass-pointer .glass-glint{position:absolute;left:14%;top:7%;width:49%;height:25%;border-top:1.5px solid #ffffffad;border-radius:50%;transform:rotate(-27deg);filter:blur(.2px)}
+.liquid-glass-pointer .glass-drop::after{content:"";position:absolute;right:9%;bottom:7%;width:43%;height:25%;border-bottom:1px solid #e8f6ff7a;border-radius:50%;transform:rotate(-21deg)}
+.liquid-glass-pointer .glass-contact{position:absolute;inset:2px;border-radius:50%;opacity:0;border:1px solid var(--capture-color);transform:scale(.94);transition:opacity .12s ease,transform .12s ease}
+.liquid-glass-pointer[data-touching="true"] .glass-drop{border-bottom-color:color-mix(in srgb,var(--capture-color) 65%,transparent);box-shadow:inset 1px 1px 2px #fff3,inset -1px -2px 5px color-mix(in srgb,var(--capture-color) 20%,transparent),0 5px 10px #0003}
+.liquid-glass-pointer[data-pressed="true"] .glass-contact{opacity:.65;transform:scale(1)}
+.liquid-glass-pointer em{position:absolute;left:-18px;right:-18px;top:calc(58px + var(--glass-radius) + 9px);color:#f6f0e7;font-style:normal;font-size:11px;line-height:1.6;letter-spacing:.08em;text-align:center;opacity:0;text-shadow:0 1px 5px #000;transition:opacity .12s ease}
+.liquid-glass-pointer[data-touching="true"] em{opacity:1;color:var(--capture-color,#f6f0e7)}
+.model-inspector[data-field-active="true"][data-state="particles"] .inspection-stage,.model-inspector[data-field-active="true"] .inspection-hotspot[data-mode="star"]{cursor:none}
+.model-inspector .inspection-hotspot[data-hand-hover="true"]{outline:2px solid var(--detail-color,#f4dbb7);outline-offset:5px;box-shadow:0 0 22px var(--detail-color,#f4dbb7)}
+.model-inspector .inspection-hotspot[data-mode="star"][data-hand-hover="true"]{outline:none;box-shadow:none}
+.model-inspector .inspection-hotspot[data-mode="star"][data-hand-hover="true"]>span{outline:1px solid var(--detail-color);outline-offset:6px;border-radius:50%;box-shadow:0 0 12px var(--detail-color)}
+.model-inspector .inspection-hotspot[data-mode="star"][data-hand-hover="true"]>small{color:var(--detail-color);text-shadow:0 0 8px var(--detail-color),0 1px 4px #000}
+
+@media(max-width:760px){
+  .inspection-gesture-help{right:18px;top:82px}
+  .model-inspector .inspection-gesture-status{left:18px;right:110px;text-align:left}
+  .inspection-gesture-guide{right:18px;top:116px;padding:15px;max-height:calc(100% - 230px)}
+  .model-inspector .inspection-camera-preview{width:112px}
+}
+@media(max-height:520px){.inspection-gesture-help{top:58px}.inspection-gesture-guide{top:90px;max-height:calc(100% - 120px)}}
+@media(prefers-reduced-motion:reduce){.inspection-gesture-help{transition:none}.liquid-glass-pointer *{transition:none!important}.liquid-glass-pointer .glass-drop{transform:translate(-50%,-50%)}}
+@media(prefers-reduced-transparency:reduce){.inspection-gesture-help,.inspection-gesture-guide{background:#211710;backdrop-filter:none}.liquid-glass-pointer .glass-drop{background:#eee4;border-color:#fff9}}

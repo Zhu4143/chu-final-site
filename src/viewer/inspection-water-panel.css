@@ -1,0 +1,37 @@
+.inspection-background-button svg{width:19px;height:19px}
+.inspection-background-button[aria-expanded="true"]{color:#ffebd7;background:#64332755}
+.inspection-water-panel{position:absolute;right:calc(30px + var(--reader-width));top:94px;bottom:105px;width:340px;max-width:calc(100% - 28px);z-index:7;display:flex;flex-direction:column;pointer-events:auto;background:linear-gradient(145deg,#341c16f5,#1b0c08f5);border:1px solid #d5bca338;border-radius:24px;box-shadow:0 16px 55px #0007,inset 0 1px 0 #fff0e013;overflow:hidden;color:#e9e0d8;isolation:isolate}
+.inspection-water-panel>header{display:flex;align-items:center;justify-content:space-between;padding:19px 20px 12px;border-bottom:1px solid #d5bca320;flex-shrink:0}
+.inspection-water-panel>header span{font:8px Georgia,serif;letter-spacing:.17em;color:#af9a85}
+.inspection-water-panel h2{font:20px/1.4 var(--serif);font-weight:400;letter-spacing:.08em;margin:4px 0 0}
+.model-inspector .inspection-water-panel [data-water-close]{border:0;background:transparent;font:25px Georgia,serif;min-width:40px;padding:6px}
+.inspection-water-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 20px 16px;scrollbar-width:thin;scrollbar-color:#8e7862 transparent}
+.water-intro{color:#af9e8e;font-size:10px;line-height:1.8;margin:14px 0}
+.water-presets{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.model-inspector .water-presets button{min-height:35px;padding:6px 8px;border-radius:10px;font-size:11px;background:#22100b99}
+.model-inspector .water-presets button[aria-pressed="true"]{border-color:#d0b08f;background:#7d5c3a59;color:#fff1e3}
+.inspection-water-panel fieldset{margin:20px 0 0;padding:16px 0 0;border:0;border-top:1px solid #d5bca326;min-width:0}
+.inspection-water-panel legend{padding:0 9px 0 0;font-size:11px;color:#d7c8ba;letter-spacing:.13em}
+.water-colors{display:grid;gap:10px;margin:0 0 20px}
+.water-colors label{display:grid;grid-template-columns:1fr 32px 65px;align-items:center;gap:9px;font-size:11px;color:#ccbfb2}
+.water-colors input{width:32px;height:28px;padding:2px;border:1px solid #bda69052;border-radius:7px;background:#2e1610;cursor:pointer}
+.water-colors output{font:10px ui-monospace,Consolas,monospace;color:#bea68e}
+.water-slider{display:block;margin:0 0 15px;font-size:11px;color:#d2c5b8}
+.water-slider>span{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.water-slider output{font:10px ui-monospace,Consolas,monospace;color:#cab29a}
+.water-slider input{display:block;width:100%;height:25px;margin:5px 0 0;accent-color:#dcbfa2;cursor:pointer;touch-action:pan-y}
+.inspection-water-panel input:focus-visible{outline:2px solid #f4dbc2;outline-offset:3px}
+.inspection-water-panel>footer{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 20px 10px;flex-shrink:0;background:#230f0ae6;border-top:1px solid #d5bca326}
+.model-inspector .inspection-water-panel>footer button{min-height:36px;padding:7px 10px;border-radius:12px;font-size:11px;background:#41231c80}
+.water-save-status{grid-column:1/-1;text-align:center;color:#b6a28e;font-size:9px;min-height:13px;line-height:1.5}
+@media(max-width:760px){
+ .inspection-background-button span{display:none}
+ .inspection-water-panel{right:14px;left:auto;top:90px;bottom:105px;width:330px;border-radius:21px}
+}
+@media(max-height:520px){
+ .inspection-water-panel{top:65px;bottom:12px;right:calc(18px + var(--reader-width));width:320px}
+ .inspection-water-panel>header{padding:9px 16px 7px}
+ .inspection-water-panel>header span{display:none}
+ .inspection-water-panel h2{font-size:17px}
+ .inspection-water-panel>footer{padding:7px 16px}
+}

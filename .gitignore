@@ -1,0 +1,8 @@
+node_modules/
+dist/
+public/gesture/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc

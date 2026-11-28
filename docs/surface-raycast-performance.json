@@ -1,0 +1,30 @@
+[
+  {
+    "name": "57b0b91872a67eef2c7ffbaa26974297",
+    "triangles": 480000,
+    "beforeMs": 21.035785000000004,
+    "afterMs": 0.08653499999999781,
+    "hitDistancesUnchanged": true
+  },
+  {
+    "name": "d8e7639984bbf294e12cccc7fa5b2d60",
+    "triangles": 479132,
+    "beforeMs": 20.724295,
+    "afterMs": 0.022384999999997036,
+    "hitDistancesUnchanged": true
+  },
+  {
+    "name": "71bf882148d432633b0fddad0f2e668d",
+    "triangles": 479736,
+    "beforeMs": 16.994139999999994,
+    "afterMs": 0.01645499999999629,
+    "hitDistancesUnchanged": true
+  },
+  {
+    "name": "443de8b2043b83fd64343c3fc50fd493",
+    "triangles": 480016,
+    "beforeMs": 16.431404999999994,
+    "afterMs": 0.04944500000001426,
+    "hitDistancesUnchanged": true
+  }
+]

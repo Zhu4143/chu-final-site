@@ -1,0 +1,122 @@
+[
+  {
+    "name": "57b0b91872a67eef2c7ffbaa26974297",
+    "beforeBytes": 71433648,
+    "afterBytes": 21179056,
+    "geometrySha256": "ba6cf3fce2a49c04b35a8ecc231c03151e90efb65b4806698a8d1bb51d433e68",
+    "geometryUnchanged": true,
+    "textures": [
+      {
+        "kind": "normal",
+        "size": 2048,
+        "quality": 92,
+        "pngBytes": 15850073,
+        "jpegBytes": 1429809
+      },
+      {
+        "kind": "baseColor",
+        "size": 4096,
+        "quality": 86,
+        "pngBytes": 23292574,
+        "jpegBytes": 3143979
+      },
+      {
+        "kind": "metallicRoughness",
+        "size": 2048,
+        "quality": 92,
+        "pngBytes": 16891651,
+        "jpegBytes": 1205919
+      }
+    ]
+  },
+  {
+    "name": "d8e7639984bbf294e12cccc7fa5b2d60",
+    "beforeBytes": 70412056,
+    "afterBytes": 22413336,
+    "geometrySha256": "63fba5031f5114d46ee5815b002f3896530148e102a8eeaa72e93e4a7ffda451",
+    "geometryUnchanged": true,
+    "textures": [
+      {
+        "kind": "normal",
+        "size": 2048,
+        "quality": 92,
+        "pngBytes": 13079467,
+        "jpegBytes": 1368806
+      },
+      {
+        "kind": "baseColor",
+        "size": 4096,
+        "quality": 86,
+        "pngBytes": 22717526,
+        "jpegBytes": 3080752
+      },
+      {
+        "kind": "metallicRoughness",
+        "size": 2048,
+        "quality": 92,
+        "pngBytes": 18025075,
+        "jpegBytes": 1373799
+      }
+    ]
+  },
+  {
+    "name": "71bf882148d432633b0fddad0f2e668d",
+    "beforeBytes": 73075988,
+    "afterBytes": 24045628,
+    "geometrySha256": "291ff177bc3bc0e50c1544f2670053984617d07023b307710a509e9205a848cc",
+    "geometryUnchanged": true,
+    "textures": [
+      {
+        "kind": "normal",
+        "size": 2048,
+        "quality": 92,
+        "pngBytes": 13638269,
+        "jpegBytes": 1524045
+      },
+      {
+        "kind": "baseColor",
+        "size": 4096,
+        "quality": 86,
+        "pngBytes": 24015957,
+        "jpegBytes": 3742820
+      },
+      {
+        "kind": "metallicRoughness",
+        "size": 2048,
+        "quality": 92,
+        "pngBytes": 17820236,
+        "jpegBytes": 1177239
+      }
+    ]
+  },
+  {
+    "name": "443de8b2043b83fd64343c3fc50fd493",
+    "beforeBytes": 69611720,
+    "afterBytes": 22218256,
+    "geometrySha256": "d158d49b74d815d8439681ac416898a0bc4db9f4a23b01e8776ed146f7bfcb2c",
+    "geometryUnchanged": true,
+    "textures": [
+      {
+        "kind": "normal",
+        "size": 2048,
+        "quality": 92,
+        "pngBytes": 12207127,
+        "jpegBytes": 1151347
+      },
+      {
+        "kind": "baseColor",
+        "size": 4096,
+        "quality": 86,
+        "pngBytes": 21499397,
+        "jpegBytes": 2812956
+      },
+      {
+        "kind": "metallicRoughness",
+        "size": 2048,
+        "quality": 92,
+        "pngBytes": 19159359,
+        "jpegBytes": 1508112
+      }
+    ]
+  }
+]

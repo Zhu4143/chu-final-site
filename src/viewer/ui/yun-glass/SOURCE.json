@@ -1,0 +1,61 @@
+{
+  "sourceProject": "yun-liquid-ui-react",
+  "baseCommit": "004b09ddd1d657299bedfd25318f6791c782d9f4",
+  "opticalSource": "Liquid Ore rounded-box refraction, blur and spring equations",
+  "adaptations": [
+    "Flat relative imports",
+    "Generic data-glass-root layout observer and inline style invalidation",
+    "Dedicated preset storage namespace",
+    "Portable React wrappers and demonstration kept separately from copied optics"
+  ],
+  "files": [
+    {
+      "source": "src/app/liquidGlassPass.js",
+      "destination": "liquidGlassPass.js",
+      "sourceSha256": "34b64334afb8135037011fd9baa036a652e925e9010d633d3e219088c52ef830",
+      "assetSha256": "6cba94f1f6f09b95ff7363192bfbd3542cf21dfbe3b8d79816ccef8b64bd218d"
+    },
+    {
+      "source": "src/app/glassInteraction.js",
+      "destination": "glassInteraction.js",
+      "sourceSha256": "e249534a02eac4c727155dc33cf55a073d6e35245737185d6375b040cf7c64ed",
+      "assetSha256": "9a34f097a164dddcba422f4af15dbd738ba07b148dfd042c65abaa1323d03990"
+    },
+    {
+      "source": "src/components/liquidOreSource.js",
+      "destination": "liquidOreSource.js",
+      "sourceSha256": "8db5853d715df906d7cc8d32acb6a07ee9e85c09e71c88b2918a402ef748ee2f",
+      "assetSha256": "5ae60f67ab3493a8c1fcd1f1906208d1894dea28bea70418c845b120400a91e2"
+    },
+    {
+      "source": "src/skins/cd-case/opticalSurfaceGeometry.js",
+      "destination": "opticalSurfaceGeometry.js",
+      "sourceSha256": "8c3c08f548dd99167d8e48efeba47eda37584e5b3dbe8810d4267f89cd972a79",
+      "assetSha256": "8c3c08f548dd99167d8e48efeba47eda37584e5b3dbe8810d4267f89cd972a79"
+    },
+    {
+      "source": "src/app/liquidColorFlow.js",
+      "destination": "liquidColorFlow.js",
+      "sourceSha256": "79443034ed50f4be3f285ca75c9838b838b60f234bbd657d62660b0425d3ab59",
+      "assetSha256": "79443034ed50f4be3f285ca75c9838b838b60f234bbd657d62660b0425d3ab59"
+    },
+    {
+      "source": "src/app/liquidGlassPass.test.js",
+      "destination": "tests/liquidGlassPass.test.js",
+      "sourceSha256": "cbc79ec8e0f83215e6a3bd3fb3b937cb43969cc72628f88b5cce537784c1899d",
+      "assetSha256": "e0e885542cb2f6abc082f3e9c1cc87c45ffda5e8af7ec191c371d4961b264bee"
+    },
+    {
+      "source": "src/app/glassInteraction.test.js",
+      "destination": "tests/glassInteraction.test.js",
+      "sourceSha256": "12cbc68c8180cafe275edf0cc9ae032bfef1dd815979329565997691265970f7",
+      "assetSha256": "6386de92f8995324a6a13425bb70e58c925fb2435692c74a3d0c21db3e25256e"
+    },
+    {
+      "source": "src/skins/cd-case/opticalSurfaceGeometry.test.js",
+      "destination": "tests/opticalSurfaceGeometry.test.js",
+      "sourceSha256": "16b035dfe71c5d8063c44e9eeff4fb9bf603c145b57ccb440562c47ac0777228",
+      "assetSha256": "a7ce4cb43efee7fe74a32cd7c6546a873b7fcf0c7ab28d10f5bb96a8b055abea"
+    }
+  ]
+}

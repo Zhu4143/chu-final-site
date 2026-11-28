@@ -1,0 +1,50 @@
+[
+  {
+    "name": "57b0b91872a67eef2c7ffbaa26974297",
+    "before": 1500000,
+    "after": 480000,
+    "reduction": 0.6799999999999999,
+    "sourceSha256": "57bf3607ef8381e63a506e9e092ce790514b27d139e6650cea3e2eb3ce439801",
+    "texturesUnchanged": true,
+    "errorLimit": 0.0004,
+    "lockedBorders": true,
+    "sourceBytes": 100363932,
+    "displayBytes": 71433648
+  },
+  {
+    "name": "d8e7639984bbf294e12cccc7fa5b2d60",
+    "before": 1497292,
+    "after": 479132,
+    "reduction": 0.6800009617362546,
+    "sourceSha256": "ad443005f8745079cd42aa8f31aa45d76e3f287732d8edbb9f4413310287b91c",
+    "texturesUnchanged": true,
+    "errorLimit": 0.0004,
+    "lockedBorders": true,
+    "sourceBytes": 99713352,
+    "displayBytes": 70412056
+  },
+  {
+    "name": "71bf882148d432633b0fddad0f2e668d",
+    "before": 1499176,
+    "after": 479736,
+    "reduction": 0.6800002134505889,
+    "sourceSha256": "8aaa0ac8d720116939966a6dc5af567c66a84dc01b0dbb23cb6e72abd1126888",
+    "texturesUnchanged": true,
+    "errorLimit": 0.0004,
+    "lockedBorders": true,
+    "sourceBytes": 102926952,
+    "displayBytes": 73075988
+  },
+  {
+    "name": "443de8b2043b83fd64343c3fc50fd493",
+    "before": 1500056,
+    "after": 480016,
+    "reduction": 0.680001279952215,
+    "sourceSha256": "8c0d6a5344c1f538c94be7d64ed811424756536adc606840011d5d7ef191b79b",
+    "texturesUnchanged": true,
+    "errorLimit": 0.0004,
+    "lockedBorders": true,
+    "sourceBytes": 99051776,
+    "displayBytes": 69611720
+  }
+]

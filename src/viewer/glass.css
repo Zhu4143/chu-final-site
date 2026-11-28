@@ -1,0 +1,91 @@
+:root{--glass-radius:24px;--glass-stroke:rgba(222,243,233,.19);--glass-ease:cubic-bezier(.2,.75,.2,1)}
+:where(.glass-surface){position:relative}
+.glass-surface,.museum-ui .glass-surface,.model-inspector .glass-surface{
+ --glass-tint-opacity:0;isolation:isolate;border:1px solid transparent;border-radius:var(--glass-radius);
+ background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;
+}
+.glass-optical-canvas{position:absolute;z-index:-2;display:none;pointer-events:none;max-width:none}
+.glass-finish{
+ position:absolute;inset:-1px;z-index:-1;border-radius:inherit;pointer-events:none;
+ border:1px solid var(--glass-stroke);background:var(--glass-fallback,rgba(225,245,233,.025));
+ box-shadow:inset 0 1px 0 #ffffff18,0 8px 28px #0002;
+ backdrop-filter:blur(var(--glass-fallback-blur,4px));-webkit-backdrop-filter:blur(var(--glass-fallback-blur,4px));
+}
+[data-glass-source="liquid-ore"]>.glass-finish{display:none}
+[data-glass-source="liquid-ore"]>.glass-optical-canvas{display:block}
+.glass-surface .glass-surface>.glass-finish{background:transparent;box-shadow:none;backdrop-filter:none}
+/* Preserve the existing layout. Only the material and optical hover change. */
+.museum-ui .museum-header.glass-surface,.museum-ui .museum-dialog.glass-surface,.model-inspector .inspection-reader.glass-surface{
+ --glass-frost:1;--glass-fallback-blur:24px;
+}
+.museum-ui .museum-header.glass-surface{border-radius:0;border-top:0}
+.museum-ui .zone-navigation.glass-surface{border-radius:24px}
+.museum-ui .zone-tab{border-radius:18px}
+.museum-ui .zone-tab::after{display:none}
+.museum-ui .zone-tab.is-active .zone-tab-index{color:#e8c68c}
+.museum-ui .zone-caption.glass-surface{padding:16px 20px;--glass-radius:21px}
+.museum-ui .entry-button.glass-surface{--glass-radius:40px;padding:17px 29px}
+.museum-ui .map-toggle.glass-surface{--glass-radius:23px}
+.museum-ui .scene-tool-optic{display:grid;place-items:center;flex-shrink:0;width:43px;height:43px;--glass-radius:50%;border-radius:50%}
+.museum-ui .scene-tool-optic>.icon{width:17px;height:17px}
+.museum-ui .scene-tool:hover .scene-tool-optic{color:#f2d5a2}
+.museum-ui .exhibit-navigation.glass-surface{padding:4px 17px;--glass-radius:32px}
+.museum-ui .zone-artifact-button{border-radius:20px;border-color:#d5eadc30}
+.museum-ui .scene-hint.glass-surface,.museum-ui .transition-status.glass-surface{--glass-radius:24px}
+.museum-ui .modal-scrim{background:#03090765;backdrop-filter:none}
+.museum-ui .museum-dialog.glass-surface{--glass-radius:30px;--glass-tint-opacity:.18;--glass-fallback:rgba(225,245,233,.035);overflow:hidden;display:flex;flex-direction:column}
+.museum-dialog>.dialog-content{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.museum-ui .museum-dialog .dialog-content :is(p,dd){color:#e3eadd;text-shadow:0 1px 3px #0009}
+.museum-ui .museum-dialog .dialog-footnote,.museum-ui .museum-dialog .curator-notice{color:#c9d2c4}
+.museum-ui .museum-header .header-nav{text-shadow:0 1px 3px #0009}
+.museum-ui .dialog-close{border-radius:50%;border-color:#ddf4e52e}
+.museum-ui .artifact-visual{background:linear-gradient(140deg,#d8f4e609,#d8f4e600);border-color:#dcecdf20}
+.museum-ui .reference-badge,.museum-ui .artifact-source-note,.museum-ui .quality-options{border-radius:14px;background:#d9eede08}
+.museum-ui .quality-options button,.museum-ui .map-zone-list button,.museum-ui .artifact-inspect-entry{border-radius:16px}
+.museum-ui .quality-options button[aria-pressed="true"]{color:#e9fff1;border-color:#e9fff17a}
+.museum-ui .fallback-artifacts>button.glass-surface{overflow:hidden}
+.model-inspector .inspection-reader.glass-surface{top:15px;right:15px;bottom:15px;width:calc(clamp(340px,31vw,440px) - 15px);--glass-radius:28px;--glass-tint-opacity:0;--glass-fallback:rgba(225,245,233,.035);transition:transform .48s var(--glass-ease),opacity .3s}
+.model-inspector .inspection-story-body p{color:#e3eadd;text-shadow:0 1px 3px #0009}
+.model-inspector .inspection-story-body .inspection-story-lead,.model-inspector .inspection-story-body h2{color:#fff9ed;text-shadow:0 1px 4px #0009}
+.model-inspector .inspection-story-body h3,.model-inspector .inspection-reader-header>span{color:#e4eede;text-shadow:0 1px 3px #0009}
+.model-inspector .inspection-story-sources,.model-inspector .inspection-story-sources p,.model-inspector .inspection-story-sources summary,.model-inspector .inspection-story-sources a{color:#d6e7d4}
+.model-inspector .inspection-story-eyebrow{color:#c7ddc4!important}
+.model-inspector .inspection-story-subtitle{color:#d0ddc9!important}
+.model-inspector .inspection-tools.glass-surface{--glass-radius:22px;padding:7px;--glass-tint-opacity:.06;--glass-fallback:rgba(12,19,16,.85)}
+.model-inspector .inspection-tools button{border-radius:15px}
+.model-inspector .inspection-actions.glass-surface{padding:5px;gap:8px;--glass-radius:36px}
+.model-inspector .inspection-actions button{border-color:transparent;box-shadow:none;transition:color .2s,border-color .2s}
+.model-inspector .inspection-actions .inspection-particle-button{border-color:#d4fce52c}
+.model-inspector .inspection-actions .inspection-particle-button[aria-pressed="true"]{color:#daffe8;border-color:#d4fce574}
+.model-inspector .inspection-current-count{padding:0 7px}
+.model-inspector .inspection-header-actions.glass-surface{padding:2px;gap:1px;--glass-radius:28px}
+.model-inspector .inspection-header-actions button{border:0;border-radius:25px;min-height:42px}
+.model-inspector .inspection-back{border:1px solid transparent!important;border-radius:28px;padding:10px 16px!important}
+.model-inspector .inspection-reader-header button,.model-inspector .inspection-story-navigation button{border-radius:50%}
+.museum-ui button,.museum-ui button:hover,.museum-ui button:active,.model-inspector button,.model-inspector button:hover,.model-inspector button:active{background:transparent!important;box-shadow:none;scale:none}
+.museum-ui .entry-button:hover{transform:none}
+.model-inspector .inspection-camera-preview{position:absolute;left:30px;bottom:110px;width:112px;overflow:hidden;padding:4px;z-index:4;--glass-radius:18px;pointer-events:none}
+.inspection-camera-preview video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transform:scaleX(-1);border-radius:14px}
+.inspection-camera-preview>span{display:block;text-align:center;font-size:9px;line-height:22px;color:#9bbba6}
+.model-inspector .inspection-fingertip{position:absolute;left:0;top:0;width:48px;height:48px;z-index:10;pointer-events:none;color:#caffdf;will-change:transform;filter:drop-shadow(0 0 6px #8dffbe70)}
+.inspection-fingertip svg{width:48px;height:48px;fill:none;stroke-width:1.3;transform:rotate(-90deg)}
+.fingertip-track{stroke:#ceffe63a}.fingertip-progress{stroke:#ceffe6;stroke-dasharray:119.38;stroke-dashoffset:calc(119.38 * (1 - var(--contact,0)))}
+.inspection-fingertip>span{position:absolute;left:20px;top:20px;width:8px;height:8px;background:#e1ffee;border-radius:50%;box-shadow:0 0 16px #b2ffce}
+.inspection-fingertip[data-touching="true"]>span{background:#fff;box-shadow:0 0 22px #b2ffce}
+.model-inspector .inspection-hotspot[data-hand-hover="true"] small{color:white;text-shadow:0 0 15px #a5ffd3}
+.model-inspector .inspection-hotspot[data-hand-hover="true"]>span{outline:1px solid #d4ffe6;outline-offset:8px;border-radius:50%}
+.inspection-story-body[data-entering="true"]{animation:story-arrive .42s var(--glass-ease) both}
+@keyframes story-arrive{from{opacity:0;translate:12px 0}to{opacity:1;translate:0 0}}
+@media(max-width:760px){
+ .museum-ui .zone-caption.glass-surface{padding:10px 13px;--glass-radius:18px}
+ .museum-ui .exhibit-navigation.glass-surface{padding:2px 13px}
+ .museum-ui .museum-dialog.glass-surface{--glass-radius:25px}
+ .museum-ui .scene-tool-optic{width:38px;height:38px}
+ .model-inspector .inspection-reader.glass-surface{top:auto;left:12px;right:12px;bottom:108px;width:auto;--glass-radius:25px}
+ .model-inspector .inspection-camera-preview{left:15px;bottom:115px;width:86px;--glass-radius:15px}
+ .model-inspector[data-reading="true"] .inspection-camera-preview{opacity:0}
+ .model-inspector .inspection-back{min-width:42px;padding:9px!important}
+ .model-inspector .inspection-header-actions.glass-surface{padding:1px}
+}
+@media(max-height:520px){.model-inspector .inspection-reader.glass-surface{top:10px;left:auto;right:10px;bottom:10px;width:calc(min(40vw,350px) - 10px)}.model-inspector .inspection-camera-preview{width:75px;bottom:95px}}
+@media(prefers-reduced-motion:reduce){.inspection-story-body[data-entering="true"]{animation:none}.inspection-fingertip{will-change:auto}.glass-surface{transition:none!important}}

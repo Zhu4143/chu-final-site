@@ -1,0 +1,87 @@
+/* ---------- shelf canvas: solid cases above the particles, below the text ---------- */
+.shelf-gl { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; pointer-events: none; }
+.is-handoff .shelf-gl { opacity: 0 !important; transition: opacity .6s; }
+body.is-pointing { cursor: pointer; }
+
+/* ---------- chapter 10: the shelf and the pulled-out case ---------- */
+:is(.ch-shelf, .ch-pods, .ch-watch) .pick { display: none; margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); }
+:is(.ch-shelf, .ch-pods, .ch-watch).has-pick .pick { display: block; }
+:is(.ch-shelf, .ch-pods, .ch-watch).has-pick :is(.shelf-hint, .note) { display: none; }
+.pick.is-in > * { animation: pick-in .8s var(--ease) both; }
+.pick.is-in > :nth-child(2) { animation-delay: .06s; }
+.pick.is-in > :nth-child(3) { animation-delay: .12s; }
+.pick.is-in > :nth-child(4) { animation-delay: .18s; }
+.pick.is-in > :nth-child(5) { animation-delay: .24s; }
+@keyframes pick-in { from { opacity: 0; transform: translateY(12px); filter: blur(6px); } }
+.pick-index { margin: 0; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--faint); }
+.pick-index b { font-weight: 400; color: var(--vermilion); }
+.pick-finish { margin-left: 16px; padding-left: 16px; border-left: 1px solid var(--line); font-family: var(--serif); letter-spacing: .14em; color: var(--muted); }
+.pick h3 {
+  margin: 12px 0 0; font-size: clamp(28px, 2.6vw, 42px); font-weight: 500; letter-spacing: .12em;
+  background: linear-gradient(176deg, #fbf0dc 18%, #d9b67f 60%, #8f6436); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.pick-sources { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 14px 0 0; font-size: 12px; letter-spacing: .16em; color: var(--faint); }
+.pick-sources span { color: var(--gold); letter-spacing: .14em; }
+.pick-sources b { font-family: var(--mono); font-weight: 400; color: var(--vermilion); margin-right: 5px; }
+.pick-sources i { font-style: normal; color: var(--faint); }
+.pick-text { margin: 14px 0 0; max-width: 27em; font-size: 14.5px; line-height: 2; letter-spacing: .04em; color: var(--muted); }
+.pick-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 22px; }
+.pick-actions kbd { font-family: var(--mono); font-size: 10px; border: 1px solid var(--line); border-radius: 3px; padding: 1px 5px; margin-left: 4px; }
+.pick-like {
+  display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px 12px 18px;
+  border: 1px solid rgba(210, 68, 42, .55); border-radius: 999px; font-size: 14px; letter-spacing: .24em; color: var(--paper);
+  transition: background .4s, border-color .4s, box-shadow .4s;
+}
+.pick-like:hover { border-color: var(--vermilion); box-shadow: 0 0 30px -6px rgba(210, 68, 42, .6); }
+.pick-like .heart { width: 13px; height: 13px; transform: rotate(45deg); border: 1px solid var(--vermilion); transition: background .3s, box-shadow .3s; }
+.pick-like[aria-pressed="true"] { background: linear-gradient(120deg, #7c1a0e, #b8321c); border-color: transparent; }
+.pick-like[aria-pressed="true"] .heart { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 12px var(--gold); }
+.picks { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; font-size: 12px; letter-spacing: .2em; color: var(--faint); }
+.picks span:first-child { color: var(--gold); }
+:is(.ch-shelf, .ch-pods, .ch-watch) .note { margin-top: 18px; }
+.is-active :is(.picks) { opacity: 1; }
+
+@media (max-width: 760px) {
+  :is(.ch-shelf, .ch-pods, .ch-watch) .pick { margin-top: 16px; padding-top: 14px; }
+  .pick-text { font-size: 13px; line-height: 1.85; }
+  :is(.ch-shelf, .ch-pods, .ch-watch) .note { display: none; }
+  :is(.ch-shelf, .ch-pods, .ch-watch).has-pick :is(.kicker, h2) { display: none; }
+  :is(.ch-shelf, .ch-pods, .ch-watch).has-pick .pick { margin-top: 0; padding-top: 0; border-top: 0; }
+}
+
+/* ---------- material switch, 360° button ---------- */
+.pick-view {
+  padding: 12px 20px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; letter-spacing: .2em; color: var(--paper);
+  transition: border-color .3s, background .3s;
+}
+.pick-view:hover { border-color: var(--gold); background: rgba(214, 173, 110, .08); }
+
+/* ---------- 360° showcase ---------- */
+.showcase {
+  position: fixed; inset: 0; z-index: 12; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  display: grid; align-content: end; justify-items: center; gap: 10px; padding-bottom: clamp(28px, 6vh, 64px);
+  background: radial-gradient(70% 70% at 50% 50%, transparent 30%, rgba(5, 4, 3, .55));
+}
+.showcase[hidden] { display: none; }
+.showcase:active { cursor: grabbing; }
+.showcase-name { margin: 0; font-size: 16px; letter-spacing: .28em; color: var(--paper); text-align: center; padding: 0 20px; }
+.showcase-hint { margin: 0; font-size: 11px; letter-spacing: .4em; color: var(--faint); }
+.showcase-close {
+  margin-top: 8px; padding: 11px 22px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; letter-spacing: .2em; color: var(--muted);
+  background: rgba(5, 4, 3, .5); backdrop-filter: blur(8px); transition: color .3s, border-color .3s;
+}
+.showcase-close:hover { color: var(--paper); border-color: var(--gold); }
+.showcase-close kbd { font-family: var(--mono); font-size: 10px; margin-left: 4px; opacity: .6; }
+html.is-showcase { overflow: hidden; }
+.is-showcase :is(main, .rail, .readout, .scrim, .volume, .title-dust) { opacity: 0 !important; pointer-events: none !important; transition: opacity .6s var(--ease) !important; }
+.is-showcase #gl { opacity: .3; transition: opacity .8s var(--ease); }
+#gl { transition: opacity .8s var(--ease); }
+
+/* Captions under the watch row, placed each frame from the 3D slots (as in the band pack's render). */
+.watch-labels { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+.watch-labels span {
+  position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; text-align: center;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .16em; line-height: 1.7; color: var(--muted);
+}
+.watch-labels b { display: block; font-weight: 400; color: var(--gold); }
+html.is-showcase .watch-labels { display: none; }
